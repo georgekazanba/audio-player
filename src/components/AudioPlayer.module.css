@@ -9,13 +9,14 @@
     gap:30px;
 }
 .playerVolume{
-    width:100%;
-    height:100%;
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
 }
 
-.playerTimeline{
+.playerTimeline, .playerVolume{
     --bar-bg:transparent;
     --seek-before-width:0;
+    --seek-before-width:100%;
     --seek-before-color:black;
     --knob:transparent;
     --selectedKnob:transparent;
@@ -26,6 +27,8 @@
     width:100%;
     height:100%;
     appearance: none;
+    border:4px solid black;
+    box-sizing: border-box;
 }
 
 .playerTimeline::before{
@@ -38,14 +41,35 @@
     left: 0;
     z-index: 2;
 }
+.playerVolume::before{
+    content: "";
+    width:100%;
+    height: var(--seek-before-height);
+    background: var(--seek-before-color);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+
 .playerTimeline::-moz-range-progress{
     background: var(--seek-before-color);
     width:var(--seek-before-width);
     height: 100%;
 }
-
-.playerTimeline::-webkit-slider-thumb, .playerTimeline::-moz-range-thumb{
+.playerVolume::-moz-range-progress{
+    height: var(--seek-before-height);
+    background: var(--seek-before-color);
+    width: 100%;
+}
+.playerVolume::-webkit-slider-thumb, .playerTimeline::-webkit-slider-thumb{
     visibility: hidden;
+}
+
+.playerVolume::-webkit-slider-thumb, .playerVolume::-moz-range-thumb,
+.playerTimeline::-webkit-slider-thumb, .playerTimeline::-moz-range-thumb{
+    opacity:0;
+    color: transparent;
 }
 
 .playerTimer{
@@ -61,6 +85,8 @@
     width:100%;
     height:100%;
     position:relative;
+    border:4px solid black;
+    box-sizing: border-box;
 }
 .coverArtImg{
     width:100%;
