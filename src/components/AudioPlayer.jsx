@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import styles from './AudioPlayer.module.css';
-import coverArt from "../assets/you like zamay.jpg";
+import coverArt from "../assets/sr25.jpg";
 
 
 const AudioPlayer = (props) => {
